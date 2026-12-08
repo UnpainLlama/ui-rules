@@ -221,6 +221,97 @@ object QuietMotion {
     const val panelMillis = 240
 }
 
+/**
+ * Complete semantic palette for UI that needs tokens beyond Material 3's
+ * ColorScheme (for example, sunken/raised surfaces and decorative accents).
+ */
+data class QuietPalette(
+    val background: Color,
+    val surface: Color,
+    val surfaceRaised: Color,
+    val surfaceSunken: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val textMuted: Color,
+    val accent: Color,
+    val accentSoft: Color,
+    val accentDeep: Color,
+    val blush: Color,
+    val sage: Color,
+    val decorativeStone: Color,
+    val border: Color,
+    val outline: Color,
+    val outlineVariant: Color,
+    val focus: Color,
+)
+
+val QuietWashiPalette = QuietPalette(
+    background = Color(0xFFF1EDE3),
+    surface = Color(0xFFF7F3EB),
+    surfaceRaised = Color(0xFFFAF7F0),
+    surfaceSunken = Color(0xFFE7E0D7),
+    textPrimary = Color(0xFF343333),
+    textSecondary = Color(0xFF6C625C),
+    textMuted = Color(0xFF6C625C),
+    accent = Color(0xFF8C4550),
+    accentSoft = Color(0xFFA66A70),
+    accentDeep = Color(0xFF633B43),
+    blush = Color(0xFFD9B5AD),
+    sage = Color(0xFFB6B8AE),
+    decorativeStone = Color(0xFF88817B),
+    border = Color(0xFFD9D1C6),
+    outline = Color(0xFF756D66),
+    outlineVariant = Color(0xFFC9C0B5),
+    focus = Color(0xFF8C4550),
+)
+
+val QuietMoonlitInkPalette = QuietPalette(
+    background = Color(0xFF201E1E),
+    surface = Color(0xFF292626),
+    surfaceRaised = Color(0xFF332E2F),
+    surfaceSunken = Color(0xFF171516),
+    textPrimary = Color(0xFFE9E1D9),
+    textSecondary = Color(0xFFADA39F),
+    textMuted = Color(0xFFADA39F),
+    accent = Color(0xFFD9A2A5),
+    accentSoft = Color(0xFFB77D83),
+    accentDeep = Color(0xFF75444D),
+    blush = Color(0xFFD9A2A5),
+    sage = Color(0xFF89938A),
+    decorativeStone = Color(0xFF837A78),
+    border = Color(0xFF403A3A),
+    outline = Color(0xFFB3A6A0),
+    outlineVariant = Color(0xFF524B49),
+    focus = Color(0xFFD9A2A5),
+)
+
+data class QuietShadowSpec(
+    val color: Color,
+    val offsetX: Dp,
+    val offsetY: Dp,
+    val blur: Dp,
+    val spread: Dp,
+    val opacity: Float,
+)
+
+data class QuietSurfaceShadows(
+    val raised: QuietShadowSpec,
+    val highlight: QuietShadowSpec,
+    val inset: QuietShadowSpec,
+)
+
+val QuietWashiShadows = QuietSurfaceShadows(
+    raised = QuietShadowSpec(Color(0xFF41342B), 0.dp, 3.dp, 16.dp, 0.dp, 0.08f),
+    highlight = QuietShadowSpec(Color(0xFFFFFFFF), 0.dp, (-1).dp, 2.dp, 0.dp, 0.70f),
+    inset = QuietShadowSpec(Color(0xFF41342B), 0.dp, 2.dp, 6.dp, 0.dp, 0.10f),
+)
+
+val QuietMoonlitInkShadows = QuietSurfaceShadows(
+    raised = QuietShadowSpec(Color(0xFF000000), 0.dp, 4.dp, 18.dp, 0.dp, 0.28f),
+    highlight = QuietShadowSpec(Color(0xFFFFFFFF), 0.dp, (-1).dp, 2.dp, 0.dp, 0.035f),
+    inset = QuietShadowSpec(Color(0xFF000000), 0.dp, 2.dp, 6.dp, 0.dp, 0.28f),
+)
+
 data class QuietStatusColors(
     val success: Color,
     val onSuccess: Color,
