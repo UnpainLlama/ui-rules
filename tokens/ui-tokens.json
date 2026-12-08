@@ -1,12 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Quiet Neumorphism",
-  "version": "1.0.0",
-  "description": "Shared, platform-neutral tokens for the Washi and Moonlit Ink themes.",
+  "version": "1.1.0",
   "canonical": true,
+  "description": "Canonical platform-neutral semantic tokens for Washi and Moonlit Ink. Platform adapters must remain synchronised.",
   "themes": {
     "washi": {
       "label": "Washi",
+      "mode": "light",
       "color": {
         "background": "#F1EDE3",
         "surface": "#F7F3EB",
@@ -14,27 +15,92 @@
         "surfaceSunken": "#E7E0D7",
         "textPrimary": "#343333",
         "textSecondary": "#6C625C",
-        "textMuted": "#88817B",
+        "textMuted": "#6C625C",
         "accent": "#8C4550",
         "accentSoft": "#A66A70",
         "accentDeep": "#633B43",
         "blush": "#D9B5AD",
         "sage": "#B6B8AE",
+        "decorativeStone": "#88817B",
         "border": "#D9D1C6",
+        "outline": "#756D66",
+        "outlineVariant": "#C9C0B5",
         "focus": "#8C4550",
         "success": "#526C5B",
+        "onSuccess": "#FFFFFF",
         "warning": "#8B672F",
+        "onWarning": "#FFFFFF",
         "danger": "#984E4E",
+        "onDanger": "#FFFFFF",
         "overlay": "rgba(38, 31, 29, 0.28)"
       },
+      "material3": {
+        "primary": "#8C4550",
+        "onPrimary": "#FFFFFF",
+        "primaryContainer": "#EBD5D2",
+        "onPrimaryContainer": "#42232A",
+        "secondary": "#6C625C",
+        "onSecondary": "#FFFFFF",
+        "secondaryContainer": "#E7E0D7",
+        "onSecondaryContainer": "#4B433F",
+        "tertiary": "#526C5B",
+        "onTertiary": "#FFFFFF",
+        "tertiaryContainer": "#DDE7DD",
+        "onTertiaryContainer": "#24352C",
+        "error": "#984E4E",
+        "onError": "#FFFFFF",
+        "errorContainer": "#F5DEDC",
+        "onErrorContainer": "#5C2525",
+        "background": "#F1EDE3",
+        "onBackground": "#343333",
+        "surface": "#F7F3EB",
+        "onSurface": "#343333",
+        "surfaceVariant": "#E7E0D7",
+        "onSurfaceVariant": "#4B433F",
+        "outline": "#756D66",
+        "outlineVariant": "#C9C0B5",
+        "scrim": "#000000",
+        "inverseSurface": "#343333",
+        "inverseOnSurface": "#F1EDE3",
+        "inversePrimary": "#E6B9BE",
+        "surfaceDim": "#E7E0D7",
+        "surfaceBright": "#FAF7F0",
+        "surfaceContainerLowest": "#FCFAF5",
+        "surfaceContainerLow": "#F7F3EB",
+        "surfaceContainer": "#F1EDE3",
+        "surfaceContainerHigh": "#ECE5DC",
+        "surfaceContainerHighest": "#E7E0D7"
+      },
       "shadow": {
-        "raised": "0 8px 24px rgba(65, 52, 43, 0.10), 0 2px 6px rgba(65, 52, 43, 0.06)",
-        "raisedHighlight": "inset 1px 1px 0 rgba(255, 255, 255, 0.72)",
-        "inset": "inset 2px 2px 6px rgba(65, 52, 43, 0.10), inset -1px -1px 3px rgba(255, 255, 255, 0.55)"
+        "raised": {
+          "x": "0dp",
+          "y": "3dp",
+          "blur": "16dp",
+          "spread": "0dp",
+          "color": "#41342B",
+          "opacity": 0.08
+        },
+        "highlight": {
+          "x": "0dp",
+          "y": "-1dp",
+          "blur": "2dp",
+          "spread": "0dp",
+          "color": "#FFFFFF",
+          "opacity": 0.7
+        },
+        "inset": {
+          "x": "0dp",
+          "y": "2dp",
+          "blur": "6dp",
+          "spread": "0dp",
+          "color": "#41342B",
+          "opacity": 0.1
+        }
       }
     },
     "moonlitInk": {
       "label": "Moonlit Ink",
+      "mode": "dark",
       "color": {
         "background": "#201E1E",
         "surface": "#292626",
@@ -42,45 +108,226 @@
         "surfaceSunken": "#171516",
         "textPrimary": "#E9E1D9",
         "textSecondary": "#ADA39F",
-        "textMuted": "#837A78",
-        "accent": "#B77D83",
-        "accentSoft": "#A66A70",
+        "textMuted": "#ADA39F",
+        "accent": "#D9A2A5",
+        "accentSoft": "#B77D83",
         "accentDeep": "#75444D",
         "blush": "#D9A2A5",
         "sage": "#89938A",
+        "decorativeStone": "#837A78",
         "border": "#403A3A",
+        "outline": "#B3A6A0",
+        "outlineVariant": "#524B49",
         "focus": "#D9A2A5",
-        "success": "#91A895",
+        "success": "#91B99A",
+        "onSuccess": "#1E3025",
         "warning": "#C6A16B",
+        "onWarning": "#302719",
         "danger": "#D08A86",
+        "onDanger": "#351D1D",
         "overlay": "rgba(8, 7, 8, 0.62)"
       },
+      "material3": {
+        "primary": "#D9A2A5",
+        "onPrimary": "#38232A",
+        "primaryContainer": "#75444D",
+        "onPrimaryContainer": "#F7E5E3",
+        "secondary": "#C7B9B2",
+        "onSecondary": "#302B29",
+        "secondaryContainer": "#514744",
+        "onSecondaryContainer": "#F0E8E2",
+        "tertiary": "#A8B8AA",
+        "onTertiary": "#26342C",
+        "tertiaryContainer": "#46584A",
+        "onTertiaryContainer": "#E0E9DF",
+        "error": "#D08A86",
+        "onError": "#351D1D",
+        "errorContainer": "#713D3A",
+        "onErrorContainer": "#FFE3DE",
+        "background": "#201E1E",
+        "onBackground": "#E9E1D9",
+        "surface": "#292626",
+        "onSurface": "#E9E1D9",
+        "surfaceVariant": "#403A3A",
+        "onSurfaceVariant": "#E5DAD6",
+        "outline": "#B3A6A0",
+        "outlineVariant": "#524B49",
+        "scrim": "#000000",
+        "inverseSurface": "#E9E1D9",
+        "inverseOnSurface": "#34302F",
+        "inversePrimary": "#8C4550",
+        "surfaceDim": "#201E1E",
+        "surfaceBright": "#3B3535",
+        "surfaceContainerLowest": "#252222",
+        "surfaceContainerLow": "#292626",
+        "surfaceContainer": "#302B2B",
+        "surfaceContainerHigh": "#373131",
+        "surfaceContainerHighest": "#403A3A"
+      },
       "shadow": {
-        "raised": "0 10px 26px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18)",
-        "raisedHighlight": "inset 1px 1px 0 rgba(255, 255, 255, 0.035)",
-        "inset": "inset 2px 2px 6px rgba(0, 0, 0, 0.28), inset -1px -1px 3px rgba(255, 255, 255, 0.025)"
+        "raised": {
+          "x": "0dp",
+          "y": "4dp",
+          "blur": "18dp",
+          "spread": "0dp",
+          "color": "#000000",
+          "opacity": 0.28
+        },
+        "highlight": {
+          "x": "0dp",
+          "y": "-1dp",
+          "blur": "2dp",
+          "spread": "0dp",
+          "color": "#FFFFFF",
+          "opacity": 0.035
+        },
+        "inset": {
+          "x": "0dp",
+          "y": "2dp",
+          "blur": "6dp",
+          "spread": "0dp",
+          "color": "#000000",
+          "opacity": 0.28
+        }
       }
     }
   },
   "shared": {
     "spacing": {
-      "1": "4px",
-      "2": "8px",
-      "3": "12px",
-      "4": "16px",
-      "6": "24px",
-      "8": "32px",
-      "12": "48px",
-      "16": "64px"
+      "1": "4dp",
+      "2": "8dp",
+      "3": "12dp",
+      "4": "16dp",
+      "6": "24dp",
+      "8": "32dp",
+      "12": "48dp",
+      "16": "64dp"
     },
     "radius": {
-      "sm": "8px",
-      "md": "12px",
-      "lg": "16px",
-      "xl": "20px",
-      "2xl": "24px",
-      "pill": "999px",
+      "sm": "8dp",
+      "md": "12dp",
+      "lg": "16dp",
+      "xl": "20dp",
+      "2xl": "24dp",
+      "pill": "999dp",
       "round": "50%"
+    },
+    "typography": {
+      "familyUi": "system sans-serif",
+      "familyDisplay": "optional restrained serif",
+      "scale": {
+        "displayLarge": {
+          "size": "36sp",
+          "lineHeight": "44sp",
+          "weight": 400
+        },
+        "headlineLarge": {
+          "size": "30sp",
+          "lineHeight": "38sp",
+          "weight": 400
+        },
+        "headlineMedium": {
+          "size": "26sp",
+          "lineHeight": "34sp",
+          "weight": 400
+        },
+        "titleLarge": {
+          "size": "22sp",
+          "lineHeight": "28sp",
+          "weight": 500
+        },
+        "titleMedium": {
+          "size": "16sp",
+          "lineHeight": "24sp",
+          "weight": 500
+        },
+        "bodyLarge": {
+          "size": "16sp",
+          "lineHeight": "24sp",
+          "weight": 400
+        },
+        "bodyMedium": {
+          "size": "14sp",
+          "lineHeight": "20sp",
+          "weight": 400
+        },
+        "labelLarge": {
+          "size": "14sp",
+          "lineHeight": "20sp",
+          "weight": 500
+        },
+        "labelMedium": {
+          "size": "12sp",
+          "lineHeight": "16sp",
+          "weight": 500
+        }
+      }
+    },
+    "components": {
+      "minimumAndroidTouchTarget": "48dp",
+      "minimumWebTouchTarget": "44px",
+      "card": {
+        "padding": "16dp",
+        "radius": "16dp"
+      },
+      "largePanel": {
+        "padding": "24dp",
+        "radius": "20dp"
+      },
+      "button": {
+        "minHeight": "48dp",
+        "minWidth": "48dp",
+        "horizontalPadding": "20dp",
+        "radius": "12dp"
+      },
+      "iconButton": {
+        "hitTarget": "48dp",
+        "glyph": "24dp"
+      },
+      "input": {
+        "minHeight": "52dp",
+        "horizontalPadding": "16dp",
+        "radius": "12dp"
+      },
+      "listRow": {
+        "minHeight": "56dp",
+        "horizontalPadding": "16dp",
+        "verticalPadding": "12dp"
+      },
+      "avatar": {
+        "small": "40dp",
+        "standard": "48dp"
+      },
+      "dialog": {
+        "padding": "24dp",
+        "radius": "24dp"
+      },
+      "navigation": {
+        "minimumItemTarget": "48dp"
+      },
+      "floatingActionButton": {
+        "size": "56dp"
+      },
+      "callControl": {
+        "visualDiameter": "64dp",
+        "minimumHitTarget": "48dp"
+      }
+    },
+    "elevation": {
+      "flat": {
+        "dp": 0
+      },
+      "raised": {
+        "dp": 2,
+        "use": "One restrained level for selected floating surfaces"
+      },
+      "raisedStrong": {
+        "dp": 4,
+        "use": "Only for overlays that require separation"
+      },
+      "inset": {
+        "use": "Tonal inset or subtle inner shadow; never the only focus indicator"
+      }
     },
     "motion": {
       "fast": "120ms",
@@ -90,20 +337,15 @@
       "easeEnter": "cubic-bezier(0, 0, 0.2, 1)",
       "easeExit": "cubic-bezier(0.4, 0, 1, 1)"
     },
-    "typography": {
-      "fontFamilyUi": "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-      "fontFamilyDisplay": "Georgia, 'Times New Roman', serif",
-      "weightRegular": 400,
-      "weightMedium": 500,
-      "weightSemibold": 600
-    },
     "accessibility": {
-      "wcagTextContrastNormal": "4.5:1",
-      "wcagTextContrastLarge": "3:1",
+      "wcagNormalTextContrast": "4.5:1",
+      "wcagLargeTextContrast": "3:1",
+      "wcagNonTextContrast": "3:1",
       "androidTouchTarget": "48dp",
       "webTouchTarget": "44px",
-      "focusVisible": true,
-      "respectReducedMotion": true
+      "visibleFocusRequired": true,
+      "respectReducedMotion": true,
+      "colourMustNotBeSoleSignal": true
     }
   }
 }
