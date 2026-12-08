@@ -1,107 +1,154 @@
-/* Quiet Neumorphism v1.0.0
-   Canonical token values live in ../tokens/ui-tokens.json.
-   Keep this CSS representation in sync when tokens change.
+/* Quiet Neumorphism v1.1.0
+   Canonical values: ../tokens/ui-tokens.json
+   This is a maintained CSS adapter; keep it in sync with JSON.
 */
-
 :root,
 :root[data-theme="washi"] {
   color-scheme: light;
-
   --color-background: #F1EDE3;
   --color-surface: #F7F3EB;
   --color-surface-raised: #FAF7F0;
   --color-surface-sunken: #E7E0D7;
   --color-text-primary: #343333;
   --color-text-secondary: #6C625C;
-  --color-text-muted: #88817B;
+  --color-text-muted: #6C625C;
   --color-accent: #8C4550;
   --color-accent-soft: #A66A70;
   --color-accent-deep: #633B43;
   --color-blush: #D9B5AD;
   --color-sage: #B6B8AE;
+  --color-decorative-stone: #88817B;
   --color-border: #D9D1C6;
+  --color-outline: #756D66;
+  --color-outline-variant: #C9C0B5;
   --color-focus: #8C4550;
   --color-success: #526C5B;
+  --color-on-success: #FFFFFF;
   --color-warning: #8B672F;
+  --color-on-warning: #FFFFFF;
   --color-danger: #984E4E;
+  --color-on-danger: #FFFFFF;
   --color-overlay: rgba(38, 31, 29, 0.28);
 
-  --shadow-raised: 0 8px 24px rgba(65, 52, 43, 0.10),
-                   0 2px 6px rgba(65, 52, 43, 0.06);
-  --shadow-raised-highlight: inset 1px 1px 0 rgba(255, 255, 255, 0.72);
-  --shadow-inset: inset 2px 2px 6px rgba(65, 52, 43, 0.10),
-                  inset -1px -1px 3px rgba(255, 255, 255, 0.55);
+  --m3-primary: #8C4550;
+  --m3-on-primary: #FFFFFF;
+  --m3-primary-container: #EBD5D2;
+  --m3-on-primary-container: #42232A;
+  --m3-secondary: #6C625C;
+  --m3-on-secondary: #FFFFFF;
+  --m3-secondary-container: #E7E0D7;
+  --m3-on-secondary-container: #4B433F;
+  --m3-tertiary: #526C5B;
+  --m3-on-tertiary: #FFFFFF;
+  --m3-tertiary-container: #DDE7DD;
+  --m3-on-tertiary-container: #24352C;
+  --m3-error: #984E4E;
+  --m3-on-error: #FFFFFF;
+  --m3-error-container: #F5DEDC;
+  --m3-on-error-container: #5C2525;
+  --m3-background: #F1EDE3;
+  --m3-on-background: #343333;
+  --m3-surface: #F7F3EB;
+  --m3-on-surface: #343333;
+  --m3-surface-variant: #E7E0D7;
+  --m3-on-surface-variant: #4B433F;
+  --m3-outline: #756D66;
+  --m3-outline-variant: #C9C0B5;
+  --m3-scrim: #000000;
+  --m3-inverse-surface: #343333;
+  --m3-inverse-on-surface: #F1EDE3;
+  --m3-inverse-primary: #E6B9BE;
+  --m3-surface-dim: #E7E0D7;
+  --m3-surface-bright: #FAF7F0;
+  --m3-surface-container-lowest: #FCFAF5;
+  --m3-surface-container-low: #F7F3EB;
+  --m3-surface-container: #F1EDE3;
+  --m3-surface-container-high: #ECE5DC;
+  --m3-surface-container-highest: #E7E0D7;
+
+  --shadow-raised: 0 3px 16px rgba(65, 52, 43, 0.08);
+  --shadow-raised-highlight: 0 -1px 2px rgba(255, 255, 255, 0.70);
+  --shadow-inset: inset 0 2px 6px rgba(65, 52, 43, 0.10);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --radius-xl: 20px; --radius-2xl: 24px; --radius-pill: 999px;
+  --motion-fast: 120ms; --motion-standard: 180ms; --motion-panel: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 :root[data-theme="moonlit-ink"] {
   color-scheme: dark;
-
   --color-background: #201E1E;
   --color-surface: #292626;
   --color-surface-raised: #332E2F;
   --color-surface-sunken: #171516;
   --color-text-primary: #E9E1D9;
   --color-text-secondary: #ADA39F;
-  --color-text-muted: #837A78;
-  --color-accent: #B77D83;
-  --color-accent-soft: #A66A70;
+  --color-text-muted: #ADA39F;
+  --color-accent: #D9A2A5;
+  --color-accent-soft: #B77D83;
   --color-accent-deep: #75444D;
   --color-blush: #D9A2A5;
   --color-sage: #89938A;
+  --color-decorative-stone: #837A78;
   --color-border: #403A3A;
+  --color-outline: #B3A6A0;
+  --color-outline-variant: #524B49;
   --color-focus: #D9A2A5;
-  --color-success: #91A895;
+  --color-success: #91B99A;
+  --color-on-success: #1E3025;
   --color-warning: #C6A16B;
+  --color-on-warning: #302719;
   --color-danger: #D08A86;
+  --color-on-danger: #351D1D;
   --color-overlay: rgba(8, 7, 8, 0.62);
 
-  --shadow-raised: 0 10px 26px rgba(0, 0, 0, 0.28),
-                   0 2px 6px rgba(0, 0, 0, 0.18);
-  --shadow-raised-highlight: inset 1px 1px 0 rgba(255, 255, 255, 0.035);
-  --shadow-inset: inset 2px 2px 6px rgba(0, 0, 0, 0.28),
-                  inset -1px -1px 3px rgba(255, 255, 255, 0.025);
+  --m3-primary: #D9A2A5;
+  --m3-on-primary: #38232A;
+  --m3-primary-container: #75444D;
+  --m3-on-primary-container: #F7E5E3;
+  --m3-secondary: #C7B9B2;
+  --m3-on-secondary: #302B29;
+  --m3-secondary-container: #514744;
+  --m3-on-secondary-container: #F0E8E2;
+  --m3-tertiary: #A8B8AA;
+  --m3-on-tertiary: #26342C;
+  --m3-tertiary-container: #46584A;
+  --m3-on-tertiary-container: #E0E9DF;
+  --m3-error: #D08A86;
+  --m3-on-error: #351D1D;
+  --m3-error-container: #713D3A;
+  --m3-on-error-container: #FFE3DE;
+  --m3-background: #201E1E;
+  --m3-on-background: #E9E1D9;
+  --m3-surface: #292626;
+  --m3-on-surface: #E9E1D9;
+  --m3-surface-variant: #403A3A;
+  --m3-on-surface-variant: #E5DAD6;
+  --m3-outline: #B3A6A0;
+  --m3-outline-variant: #524B49;
+  --m3-scrim: #000000;
+  --m3-inverse-surface: #E9E1D9;
+  --m3-inverse-on-surface: #34302F;
+  --m3-inverse-primary: #8C4550;
+  --m3-surface-dim: #201E1E;
+  --m3-surface-bright: #3B3535;
+  --m3-surface-container-lowest: #252222;
+  --m3-surface-container-low: #292626;
+  --m3-surface-container: #302B2B;
+  --m3-surface-container-high: #373131;
+  --m3-surface-container-highest: #403A3A;
+
+  --shadow-raised: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-raised-highlight: 0 -1px 2px rgba(255, 255, 255, 0.035);
+  --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
-/* Shared scale */
-:root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
-  --radius-pill: 999px;
-  --radius-round: 50%;
-
-  --motion-fast: 120ms;
-  --motion-standard: 180ms;
-  --motion-panel: 240ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-
-  --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-display: Georgia, "Times New Roman", serif;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-}
-
-/* Baseline application surface; apps may map these variables into native tokens. */
-body {
-  background: var(--color-background);
-  color: var(--color-text-primary);
-  font-family: var(--font-family-ui);
-}
-
+/* Functional focus must remain visible in both themes. */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
