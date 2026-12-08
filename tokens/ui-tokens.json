@@ -1,5 +1,4 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "Quiet Neumorphism",
   "version": "1.1.0",
   "canonical": true,
@@ -347,5 +346,6 @@
       "respectReducedMotion": true,
       "colourMustNotBeSoleSignal": true
     }
-  }
+  },
+  "formatVersion": "1.1.0"
 }
