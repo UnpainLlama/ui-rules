@@ -170,6 +170,85 @@ val QuietTypography: Typography = Typography(
 )
 
 /**
+ * Shared size, rhythm and timing adapters. Prefer these values in shared
+ * components instead of embedding dimensions in individual feature screens.
+ */
+object QuietSpacing {
+    val x1 = 4.dp
+    val x2 = 8.dp
+    val x3 = 12.dp
+    val x4 = 16.dp
+    val x6 = 24.dp
+    val x8 = 32.dp
+    val x12 = 48.dp
+    val x16 = 64.dp
+}
+
+object QuietRadii {
+    val small = 8.dp
+    val medium = 12.dp
+    val large = 16.dp
+    val extraLarge = 20.dp
+    val dialog = 24.dp
+}
+
+object QuietComponentMetrics {
+    val minimumTouchTarget = 48.dp
+    val cardPadding = 16.dp
+    val largePanelPadding = 24.dp
+    val buttonMinHeight = 48.dp
+    val buttonHorizontalPadding = 20.dp
+    val inputMinHeight = 52.dp
+    val inputHorizontalPadding = 16.dp
+    val listRowMinHeight = 56.dp
+    val listRowHorizontalPadding = 16.dp
+    val listRowVerticalPadding = 12.dp
+    val smallAvatar = 40.dp
+    val standardAvatar = 48.dp
+    val iconGlyph = 24.dp
+    val callControlVisualDiameter = 64.dp
+}
+
+object QuietElevation {
+    val flat = 0.dp
+    val raised = 2.dp
+    val raisedStrong = 4.dp
+}
+
+object QuietMotion {
+    const val fastMillis = 120
+    const val standardMillis = 180
+    const val panelMillis = 240
+}
+
+data class QuietStatusColors(
+    val success: Color,
+    val onSuccess: Color,
+    val warning: Color,
+    val onWarning: Color,
+    val danger: Color,
+    val onDanger: Color,
+)
+
+val QuietWashiStatusColors = QuietStatusColors(
+    success = Color(0xFF526C5B),
+    onSuccess = Color(0xFFFFFFFF),
+    warning = Color(0xFF8B672F),
+    onWarning = Color(0xFFFFFFFF),
+    danger = Color(0xFF984E4E),
+    onDanger = Color(0xFFFFFFFF),
+)
+
+val QuietMoonlitInkStatusColors = QuietStatusColors(
+    success = Color(0xFF91B99A),
+    onSuccess = Color(0xFF1E3025),
+    warning = Color(0xFFC6A16B),
+    onWarning = Color(0xFF302719),
+    danger = Color(0xFFD08A86),
+    onDanger = Color(0xFF351D1D),
+)
+
+/**
  * Example use in an existing Material 3 theme:
  *
  * MaterialTheme(
