@@ -78,6 +78,52 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  /* CSS rem equivalents assume a 16px root size; allow browser zoom. */
+  --type-display-large-size: 2.25rem;
+  --type-display-large-line: 2.75rem;
+  --type-headline-large-size: 1.875rem;
+  --type-headline-large-line: 2.375rem;
+  --type-headline-medium-size: 1.625rem;
+  --type-headline-medium-line: 2.125rem;
+  --type-title-large-size: 1.375rem;
+  --type-title-large-line: 1.75rem;
+  --type-title-medium-size: 1rem;
+  --type-title-medium-line: 1.5rem;
+  --type-body-large-size: 1rem;
+  --type-body-large-line: 1.5rem;
+  --type-body-medium-size: 0.875rem;
+  --type-body-medium-line: 1.25rem;
+  --type-label-large-size: 0.875rem;
+  --type-label-large-line: 1.25rem;
+  --type-label-medium-size: 0.75rem;
+  --type-label-medium-line: 1rem;
+
+  --component-card-padding: 1rem;
+  --component-card-radius: var(--radius-lg);
+  --component-button-min-height: 3rem;
+  --component-button-min-width: 3rem;
+  --component-button-horizontal-padding: 1.25rem;
+  --component-icon-button-hit-target: 3rem;
+  --component-icon-size: 1.5rem;
+  --component-input-min-height: 3.25rem;
+  --component-input-horizontal-padding: 1rem;
+  --component-list-row-min-height: 3.5rem;
+  --component-list-row-horizontal-padding: 1rem;
+  --component-list-row-vertical-padding: 0.75rem;
+  --component-avatar-small: 2.5rem;
+  --component-avatar-standard: 3rem;
+  --component-dialog-padding: 1.5rem;
+  --component-dialog-radius: var(--radius-2xl);
+  --component-fab-size: 3.5rem;
+
+  --elevation-raised: 2;
+  --elevation-raised-strong: 4;
 }
 
 :root[data-theme="moonlit-ink"] {
