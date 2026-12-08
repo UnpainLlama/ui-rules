@@ -1,295 +1,251 @@
 # Quiet Neumorphism — Design Language
 
-**Status:** v1.0  
-**Scope:** Shared visual and interaction language for multiple personal apps  
-**Themes:** Washi (light) and Moonlit Ink (dark)
+**Version:** 1.1  
+**Status:** Shared design-system specification  
+**Themes:** Washi (light) and Moonlit Ink (dark)  
+**Scope:** Multiple personal applications and their platform-native implementations
 
-## 1. Design intent
+## 1. Identity
 
-The design language combines two influences:
+Quiet Neumorphism is a calm, tactile design language. It combines:
 
-1. **Restrained neumorphism:** tactile surfaces, gentle elevation, soft inset controls and quiet depth.
-2. **Japanese-inspired ink-wash atmosphere:** warm paper, plum-blossom tones, expressive dark branches, pale reflections, asymmetry and deliberate empty space.
+- restrained neumorphism: subtle surface elevation, shallow inset treatments and soft tonal transitions;
+- an ink-wash atmosphere: warm paper, charcoal, mist, muted plum and organic visual balance;
+- modern utility: clear information hierarchy, dependable controls, readable typography and familiar platform behaviour.
 
-The result should feel calm, intimate, thoughtful and refined. It should not look like a generic neumorphic dashboard, a literal traditional painting, or a decorative wallpaper with controls placed on top.
+The supplied visual reference informs the *mood*, not a mandatory set of pictures. The identity should remain recognisable when all illustrations are removed. It is carried by the colour relationships, material surfaces, typography, spacing, composition and motion.
 
-### Experience principles
+### Explicit non-requirements
 
-- **Stillness:** remove unnecessary visual noise; give content room to breathe.
-- **Nature:** favour organic details, softened edges and restrained botanical colour.
-- **Tactility:** make controls feel tangible through subtle light, shadow and surface changes.
-- **Clarity:** preserve strong information hierarchy, legible type and obvious actions.
-- **Continuity:** every app should feel like part of the same family, even when its purpose and information architecture differ.
+- No cat, blossom, branch, water-reflection or landscape illustration is required.
+- Do not repeat a decorative motif on every screen.
+- Do not use calligraphy or Japanese characters as meaningless decoration.
+- Do not place full-screen artwork behind operational controls.
+- Do not make every component look raised, inflated or pressed out of the background.
 
-## 2. Theme identity
+Art and texture may be used only when a product-specific screen has a clear reason for them, such as onboarding, a deliberate home-screen moment or a useful empty state.
 
-### Washi — light
+## 2. Experience principles
 
-Washi is the daytime expression. It uses warm parchment and ivory rather than stark white, soft charcoal rather than pure black, and dusty plum as a measured accent.
+### Stillness
+Remove avoidable visual noise. Give important content room to breathe, but do not sacrifice information density where a task needs it.
 
-Use it for a quiet, paper-like interface with delicate tonal separation. Surfaces may feel softly pressed or raised, but they should remain clean and readable.
+### Tactility
+Use subtle surface differences and restrained elevation to make an interface feel tangible. Feedback must remain visible without shadows.
 
-### Moonlit Ink — dark
+### Restraint
+Use plum as a recognisable accent, not a universal tint for every icon and action. Keep most surfaces neutral.
 
-Moonlit Ink is the evening expression. It uses warm charcoal rather than pure black, muted moonlight text rather than white, and faded blossom accents rather than saturated red or pink.
+### Clarity
+A user must understand the hierarchy, the action and its state without interpreting decoration.
 
-Dark mode is designed independently. Retain warmth and atmosphere; do not invert every light-theme value or add bright outlines to simulate depth.
+### Continuity
+Different apps may have different structures, but should share the same semantic roles, token values, component grammar and interaction feedback.
 
-## 3. Colour system
+### Platform respect
+The design language adapts to each platform. It must not interfere with operating-system-owned UI or established interaction patterns.
 
-The semantic tokens in `tokens/ui-tokens.json` are authoritative. The following values establish the initial palette.
+## 3. Theme identities
 
 ### Washi
 
-| Token | Value | Intended use |
-|---|---|---|
-| `color.background` | `#F1EDE3` | Main app canvas; warm paper |
-| `color.surface` | `#F7F3EB` | Standard cards and panels |
-| `color.surfaceRaised` | `#FAF7F0` | Raised or floating surfaces |
-| `color.surfaceSunken` | `#E7E0D7` | Inset fields and recessed controls |
-| `color.textPrimary` | `#343333` | Main text and headings |
-| `color.textSecondary` | `#6C625C` | Supporting text |
-| `color.textMuted` | `#88817B` | Decorative or low-priority labels; verify contrast before use for meaningful text |
-| `color.accent` | `#8C4550` | Primary accent and key actions |
-| `color.accentSoft` | `#A66A70` | Secondary blossom accent |
-| `color.accentDeep` | `#633B43` | Deep wine accent |
-| `color.blush` | `#D9B5AD` | Soft decorative highlight |
-| `color.sage` | `#B6B8AE` | Quiet supporting accent |
-| `color.border` | `#D9D1C6` | Subtle separation and control boundaries |
+Washi is the light expression. The canvas is warm parchment (`#F1EDE3`), cards and controls use soft ivory, text is deep charcoal, and plum accents provide a restrained point of focus.
+
+It should feel paper-like but not textured by default. Use tonal surface separation before shadows.
 
 ### Moonlit Ink
 
-| Token | Value | Intended use |
+Moonlit Ink is the dark expression. The canvas is warm charcoal (`#201E1E`), surfaces rise through a narrow charcoal range, text is warm moonlight, and the accent is a softened blush-plum.
+
+It should feel quiet and atmospheric, not black, glossy or neon. Dark mode must have its own accessible surface and foreground values.
+
+## 4. Visual hierarchy
+
+Use this order of emphasis:
+
+1. Primary content and primary task.
+2. Primary action or current state.
+3. Secondary content and supporting actions.
+4. Decorative detail, only where justified.
+
+The accent colour is not a substitute for hierarchy. Use size, weight, placement, grouping and spacing first.
+
+Avoid dense collections of floating cards. Repeated data should usually be presented in calm, well-aligned lists with subtle separators.
+
+## 5. Layout and spacing
+
+- Design mobile-first, then expand responsively.
+- Use the shared 4-point spacing rhythm: 4, 8, 12, 16, 24, 32, 48 and 64.
+- Common card padding is 16dp/px-equivalent; use 20–24 for large, calm panels and 12 for compact groups.
+- Use 16 as a common screen-edge inset on phones, adjusted for platform safe areas and foldable/tablet layouts.
+- Keep text line lengths comfortable.
+- Allow content to scroll rather than clipping or forcing small fixed-height layouts.
+- Avoid filling every region; empty space is an intentional tool, not a fixed quota.
+- Respect platform insets, display cutouts, gesture areas and keyboard insets.
+
+## 6. Shape language
+
+Use shape to communicate grouping and function, not as decoration.
+
+| Token | Value | Typical use |
+|---|---:|---|
+| `radius.sm` | 8 | Small controls, compact chips |
+| `radius.md` | 12 | Buttons, fields, small panels |
+| `radius.lg` | 16 | Standard cards, grouped sections |
+| `radius.xl` | 20 | Large cards, sheets |
+| `radius.2xl` | 24 | Dialogs and large feature panels |
+| `radius.pill` | 999 | Pills and capsule actions |
+| `radius.round` | 50% | Circular avatars and controls |
+
+Do not round every container to the same large radius. Use a consistent component token rather than choosing an arbitrary radius per screen.
+
+## 7. Colour
+
+Use semantic roles from `tokens/ui-tokens.json`. The complete palette and Material 3 mapping are specified in [`color-system.md`](./color-system.md).
+
+- Use `background` for the app canvas.
+- Use `surface` for ordinary content groups.
+- Use `surfaceRaised` only when a component needs actual elevation.
+- Use `surfaceSunken` for purposeful recessed controls, not every input.
+- Use `textPrimary` and `textSecondary` for meaningful text.
+- Use `accent` for selected states, key links and primary branded actions.
+- Use semantic success/warning/danger tokens for status meaning.
+- Use focus and outline roles for visible control boundaries and keyboard focus.
+
+Never infer that a colour is safe for text from its name. Check the actual foreground/background pairing and component state. Target WCAG AA: 4.5:1 for normal text, 3:1 for large text and meaningful non-text controls/indicators.
+
+## 8. Neumorphism and elevation
+
+Neumorphism is a surface treatment, not the layout system.
+
+### Raised surfaces
+- Use a subtle tonal step from the parent background.
+- Use a single low-opacity ambient shadow with a faint highlight when appropriate.
+- Reserve for floating actions, focused panels or a small number of meaningful grouped surfaces.
+- Prefer flat tonal cards for repeated lists and dense content.
+
+### Inset surfaces
+- Use for controls whose interaction benefits from an inset affordance, such as a keypad well or a search/input area.
+- Keep the inner contrast subtle but preserve a clear boundary and focus state.
+- Do not put every text field or chip into an inset well.
+
+### Dark-theme treatment
+- Use dark shadows and very faint highlights.
+- Do not use white glow, bright outlines or glossy gradients as a substitute for tonal hierarchy.
+- Small tonal shifts between surface tokens should do most of the work.
+
+### Hard limits
+- One meaningful elevation level is the default.
+- Avoid nested raised cards inside raised cards.
+- Never use a shadow as the only clickable, selected, focus, error or disabled cue.
+- Do not animate large shadow changes; pressed feedback should be fast and restrained.
+
+Exact component recipes are in [`component-specifications.md`](./component-specifications.md).
+
+## 9. Typography
+
+Functional content uses a highly legible sans-serif. A restrained serif may be used for occasional editorial display, but it is optional and must not spread into compact controls.
+
+| Style | Size / line height | Typical use |
 |---|---|---|
-| `color.background` | `#201E1E` | Main app canvas; warm night charcoal |
-| `color.surface` | `#292626` | Standard cards and panels |
-| `color.surfaceRaised` | `#332E2F` | Raised or floating surfaces |
-| `color.surfaceSunken` | `#171516` | Inset fields and recessed controls |
-| `color.textPrimary` | `#E9E1D9` | Main text; warm moonlight |
-| `color.textSecondary` | `#ADA39F` | Supporting text |
-| `color.textMuted` | `#837A78` | Decorative or low-priority labels; verify contrast before use for meaningful text |
-| `color.accent` | `#B77D83` | Primary accent and key actions |
-| `color.accentSoft` | `#A66A70` | Secondary blossom accent |
-| `color.accentDeep` | `#75444D` | Deep wine accent |
-| `color.blush` | `#D9A2A5` | Soft decorative highlight |
-| `color.sage` | `#89938A` | Quiet supporting accent |
-| `color.border` | `#403A3A` | Subtle separation and control boundaries |
+| Display large | 36 / 44 | Rare hero or prominent number |
+| Headline large | 30 / 38 | Screen-level title |
+| Headline medium | 26 / 34 | Major section |
+| Title large | 22 / 28 | Panel title |
+| Title medium | 16 / 24 | Card or row title |
+| Body large | 16 / 24 | Primary body text |
+| Body medium | 14 / 20 | Secondary body text |
+| Label large | 14 / 20 | Button and control label |
+| Label medium | 12 / 16 | Metadata and compact label |
 
-### Colour rules
+Values are sp/sp-equivalent and line heights are design targets. Follow native type scaling and typography APIs. Do not use ultra-light weights for small labels. Do not clip enlarged text.
 
-- The palette is intentionally muted. Avoid adding saturated blue, purple, neon or pure red as routine brand colours.
-- Use the plum accent to guide attention, not to colour every icon, label or button.
-- Use semantic status colours only when meaning requires them. They must remain distinguishable in both themes and should be tuned to meet contrast requirements.
-- Do not communicate status using colour alone; pair colour with text, iconography or another clear cue.
-- Keep backgrounds visually quiet. Large gradients and textures must not reduce content contrast.
-- The palette values are starting tokens, not permission to ignore contrast testing. Where a token fails for a specific text size or surface, select an accessible semantic variant and record the change here.
+## 10. Component grammar
 
-## 4. Composition, spacing and shape
+Use existing native or app-specific components where possible, but map them to the shared component recipes.
 
-### Layout
+- **Cards:** neutral, calm grouping; flat by default.
+- **Buttons:** distinct primary, secondary and tertiary hierarchy; min 48dp touch target.
+- **Icon buttons:** min 48dp touch target and accessible name when icon-only.
+- **Inputs:** clear boundary, persistent label where needed, visible focus and error states.
+- **Lists:** flat rows, aligned content and subtle dividers.
+- **Navigation:** quiet inactive state and clear selected state.
+- **Dialogs/sheets:** readable surface, clear action order and platform-consistent dismissal.
+- **Notifications:** priority and content first; system-owned layout cannot be restyled freely.
+- **Empty states:** concise explanation and next action; illustration optional.
+- **Critical operational controls:** use domain conventions and unmistakable state feedback; do not force neumorphic treatment onto them.
 
-- Design mobile-first, then expand for larger screens.
-- Use generous negative space and clear grouping.
-- Prefer asymmetrical balance over rigid decoration, but keep functional alignment predictable.
-- Keep primary actions close to the content they affect.
-- Avoid filling every region. Empty space is an intentional part of the identity.
-- Keep information density appropriate to the task; a calling, calendar or settings screen may be denser than a journal or home screen without losing the visual language.
+See [`component-specifications.md`](./component-specifications.md).
 
-### Spacing
+## 11. Illustration and texture
 
-Use the shared 4-point rhythm: 4, 8, 12, 16, 24, 32, 48 and 64. Prefer these values over arbitrary spacing. Use 16–24 as common internal card padding, adjusted for platform and density.
+The visual identity does not depend on illustration. When used, artwork must be subordinate to content and meaningful to the screen.
 
-### Corner radii
+Acceptable placements include an intentional onboarding moment, a brand/home-screen hero or an empty state where it improves understanding. Keep backgrounds quiet, use theme-compatible tones and ensure decorative assets do not reduce contrast.
 
-- Small controls: 8–12.
-- Standard controls and cards: 16.
-- Large panels and sheets: 20–24.
-- Pills and circular icon controls: full radius.
+Avoid:
+- artwork on every screen;
+- artwork behind a dialpad, call controls, settings forms or notifications;
+- repeating the same motif across cards;
+- busy grain or gradients beneath text;
+- decorative characters whose meaning is unknown;
+- images that appear interactive but are not.
 
-Avoid rounding every container indiscriminately. Use shape to express grouping and hierarchy.
+Decorative images must have empty accessibility descriptions when truly decorative. Meaningful images need an appropriate description.
 
-## 5. Neumorphism and surface depth
+## 12. Motion
 
-Neumorphism is a surface treatment, not the primary navigation or hierarchy system.
+Motion should make state changes easier to understand, not call attention to itself.
 
-### Surface rules
+- Fast feedback: 120ms.
+- Standard control transition: 180ms.
+- Small panel transition: 240ms.
+- Use the shared easing tokens.
+- Prefer subtle fades, short movement and restrained state transitions.
+- Avoid springy/bouncy motion as the default.
+- Never delay an action to finish a decorative animation.
+- Respect the platform's reduced-motion setting; remove nonessential movement.
 
-- Use a small tonal difference between a surface and its background.
-- Raised surfaces may use one soft highlight and one soft shadow.
-- Sunken surfaces use a restrained inset treatment.
-- Keep shadows broad, low-opacity and close to the surface.
-- Use a subtle border when tonal separation alone is insufficient.
-- Avoid multiple nested layers of neumorphic cards. One meaningful elevation level is usually enough.
-- Do not apply heavy drop shadows to every list row, chip, icon or text field.
-- Never use shadow as the only focus, selection, boundary or clickability indicator.
+## 13. Interaction states
 
-### Washi depth
+Every interactive component must define the states relevant to its function:
 
-Use warm, low-contrast grey-beige shadow tones. Highlights should feel like ambient light on paper, not glossy plastic.
+| State | Requirement |
+|---|---|
+| Default | Clear affordance and readable content |
+| Pressed | Immediate feedback; may use a subtle inset/tonal change |
+| Focused | Visible outline/focus ring, not shadow alone |
+| Selected | Persistent indicator in addition to colour or elevation |
+| Disabled | Clearly unavailable but still legible |
+| Loading | Explain or indicate progress; prevent accidental duplicate actions |
+| Error | Identify the issue and recovery path |
+| Success | Confirm completion without relying on colour alone |
 
-### Moonlit Ink depth
+Hover is optional on touch-first interfaces but should be defined for desktop/web where it aids discoverability.
 
-Use deep charcoal shadows and a very faint upper-left highlight. Surface separation should come primarily from small tonal shifts, with a fine border when needed. Avoid bright glowing edges.
+## 14. Accessibility and usability
 
-### Controls
-
-- A pressed button may move visually toward an inset state or become slightly darker.
-- A selected control needs an explicit selected cue in addition to depth.
-- Focus must have a clear visible indicator that works for keyboard and assistive technology users.
-- Disabled controls must remain understandable; do not rely on very low opacity alone.
-
-## 6. Typography
-
-Typography should feel quiet and editorial without compromising speed of reading.
-
-- Use a clean, highly legible sans-serif for body copy, labels, navigation, forms and controls.
-- A restrained serif may be used for occasional display headings or reflective content. It is optional, not a requirement for every app.
-- Keep functional text visually consistent across the app family.
-- Use weight, size and spacing to establish hierarchy before adding colour.
-- Avoid ultra-light weights for small text.
-- Keep line lengths comfortable and allow text to scale without clipping.
-- Use platform-native font scaling and fallback behaviour.
-- Decorative calligraphy or CJK glyphs must not be invented as ornament. Use non-Latin text only when it is meaningful, correctly written and appropriate to the product.
-
-## 7. Illustration, imagery and texture
-
-The reference image's atmosphere comes from pale paper, delicate plum branches, a resting animal, water reflection and vertical negative space. Translate these qualities into interface accents rather than reproducing the full illustration on every screen.
-
-### Appropriate uses
-
-- A small botanical detail in a home-screen header.
-- An ink-wash illustration in an empty state or onboarding moment.
-- A subtle reflection or mist motif in a hero panel.
-- Very light paper texture on a large, quiet background.
-- A restrained blossom mark for a selected state or seasonal accent.
-
-### Avoid
-
-- Full-screen busy illustrations behind working content.
-- Repeating the same blossom motif on every card.
-- Decorative elements that look like buttons but are not interactive.
-- Strong texture beneath small text.
-- Random decorative characters or text with unknown meaning.
-- Artwork that competes with functional controls.
-
-Illustrations should use the current theme's tonal range. In dark mode, the artwork should appear as moonlit ink, not as a bright image pasted onto a black card.
-
-## 8. Component patterns
-
-These rules apply across apps. Product-specific information architecture may differ, but component behaviour and styling should remain recognisably related.
-
-### Cards and panels
-
-- Use the standard surface token for ordinary content groups.
-- Reserve raised treatment for important groupings or floating content.
-- Use consistent padding and radius.
-- Keep card titles, metadata and actions in a predictable hierarchy.
-- Prefer flat list rows when many repeated items appear; do not turn every row into a floating card.
-
-### Buttons
-
-- **Primary:** filled semantic accent with readable text and a clear pressed state.
-- **Secondary:** tonal or outlined treatment with enough contrast to remain discoverable.
-- **Tertiary:** text or icon action for low-emphasis tasks.
-- Keep button labels concise and action-oriented.
-- Icon-only buttons require an accessible name and a sufficiently large hit area.
-- Avoid using neumorphic shadows as the only indication that something is a button.
-
-### Inputs
-
-- Use a clear field boundary in both themes.
-- Provide distinct default, focused, filled, error and disabled states.
-- Focus should be visible without relying exclusively on colour or shadow.
-- Keep labels persistent where placeholder-only labelling could cause ambiguity.
-- Error messages should explain how to recover.
-
-### Navigation
-
-- Keep destinations predictable and easy to scan.
-- Use the plum accent for the active destination or indicator; keep inactive destinations quiet but legible.
-- Avoid excessive decorative icons or labels.
-- Preserve platform navigation expectations.
-
-### Dialogs, sheets and popups
-
-- Prioritise the message, then the primary action, then secondary actions.
-- Use a raised surface, clear separation and a restrained dim layer.
-- Do not overuse ornamental shadows or background illustrations.
-- Preserve platform conventions for permissions, confirmation dialogs and system-owned surfaces.
-
-### Notifications
-
-- Make source, message and time easy to scan.
-- Establish a clear priority hierarchy.
-- Use accent colour only for meaningful emphasis.
-- Avoid decorative artwork in compact notification content.
-- On mobile platforms, respect system notification layout, permission and interaction rules.
-
-### Empty states
-
-- A small ink-wash illustration may be used when it adds warmth.
-- Explain what is absent and what the user can do next.
-- Keep the next action visually clear.
-- Do not use artwork as a substitute for helpful text.
-
-## 9. Motion and interaction
-
-Motion should be gentle, intentional and brief. The interface should feel responsive, not sleepy.
-
-- Use short transitions for control feedback, generally around 120–200 ms.
-- Use around 180–260 ms for small panel or navigation transitions when appropriate.
-- Reserve longer motion for meaningful scene changes, onboarding or illustration moments.
-- Prefer soft ease-out for entrances and ease-in for exits.
-- Avoid springy, bouncy or exaggerated motion as a default.
-- Provide immediate feedback for taps and form actions.
-- Support reduced-motion preferences. When reduced motion is enabled, remove nonessential movement and use simple state changes or fades.
-- Do not delay a functional action to complete a decorative animation.
-
-## 10. Accessibility and usability
-
-Accessibility is part of the visual language, not a later polish pass.
-
-- Meet WCAG AA contrast as the default target: 4.5:1 for normal text and 3:1 for large text and meaningful non-text UI boundaries or indicators.
-- Re-check contrast for every theme and every semantic state. Do not assume muted palette colours are automatically accessible.
-- Ensure focus is visible and not represented by colour alone.
-- Use platform-appropriate touch targets. Target at least 48 dp for Android touch controls and at least 44 CSS px for web touch controls where practical.
-- Support keyboard operation, screen readers, semantic labels and logical reading order.
-- Do not rely on colour, shadow, shape or animation alone to communicate important meaning.
-- Support text enlargement and avoid fixed-height text containers that clip content.
+- Meet WCAG AA contrast as the default target.
+- Check text, icons, outlines and focus indicators in both themes and all relevant states.
+- Target 48dp minimum Android touch targets and 44 CSS px web targets where practical.
+- Support keyboard use, visible focus, screen readers, semantic labels and logical reading order.
+- Do not rely on hue, shadow, shape or motion alone to convey meaning.
+- Support text enlargement and system font scaling.
 - Respect reduced-motion and platform accessibility settings.
-- Check that error, warning, selected and disabled states remain understandable in both themes.
+- Test error, warning, selected and disabled states in both themes.
+- For critical actions, preserve conventional meaning and placement where users depend on recognition.
 
-## 11. Cross-app consistency
+## 15. Cross-app consistency
 
-The apps may have different purposes, workflows and levels of information density. They should still share:
+Every app adopting this language should share:
+- Washi and Moonlit Ink semantic token values;
+- spacing, radii, type scale and motion;
+- component states and surface grammar;
+- restrained accent use;
+- accessibility acceptance criteria.
 
-- The Washi and Moonlit Ink themes.
-- The same semantic colour, type, spacing, radius and motion tokens.
-- A consistent vocabulary for cards, buttons, inputs, navigation, dialogs and notifications.
-- The same restrained use of illustration and texture.
-- Consistent focus, pressed, disabled, error and success feedback.
+Apps may have different information architecture, feature density and platform conventions. Do not force identical screen layouts across unrelated products.
 
-An app may add a specialised component when its domain requires it. Start from an existing pattern, reuse semantic tokens, and document the new shared pattern before it spreads to other apps.
+## 16. Versioning and change control
 
-## 12. Implementation checklist
-
-Before shipping a screen or component:
-
-- [ ] Washi and Moonlit Ink both work; neither is a simple inversion of the other.
-- [ ] Semantic tokens are used instead of local hard-coded palette values.
-- [ ] Typography hierarchy is clear and remains legible at larger text sizes.
-- [ ] Spacing, radius and elevation follow the shared system.
-- [ ] Neumorphic depth is restrained and never carries meaning by itself.
-- [ ] Primary and secondary actions are visually distinct.
-- [ ] Default, focused, pressed, selected, disabled and error states are covered where applicable.
-- [ ] Contrast is verified on real component surfaces in both themes.
-- [ ] Touch targets, screen-reader labels and keyboard focus are checked.
-- [ ] Motion respects reduced-motion preferences.
-- [ ] Artwork and texture do not obstruct content or controls.
-- [ ] Any new shared pattern or token is documented and added to both token representations.
-
-## 13. Decisions and open implementation choices
-
-This v1.0 specification defines the visual direction and semantic palette. It intentionally does not lock every app to one framework, component library, icon pack or font file. Each app may use its native technology while mapping to the same semantic tokens.
-
-When a specific app requires a platform adaptation, keep the underlying design intent and accessibility intact, and record the deviation in that app's documentation.
+The design language is versioned. Shared changes must update the canonical JSON and all maintained platform adapters. A visual change should include previews or screenshots for both themes. When an app deviates for platform or product reasons, document the reason locally rather than silently forking tokens.
