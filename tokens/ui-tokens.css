@@ -1,0 +1,119 @@
+/* Quiet Neumorphism v1.0.0
+   Canonical token values live in ../tokens/ui-tokens.json.
+   Keep this CSS representation in sync when tokens change.
+*/
+
+:root,
+:root[data-theme="washi"] {
+  color-scheme: light;
+
+  --color-background: #F1EDE3;
+  --color-surface: #F7F3EB;
+  --color-surface-raised: #FAF7F0;
+  --color-surface-sunken: #E7E0D7;
+  --color-text-primary: #343333;
+  --color-text-secondary: #6C625C;
+  --color-text-muted: #88817B;
+  --color-accent: #8C4550;
+  --color-accent-soft: #A66A70;
+  --color-accent-deep: #633B43;
+  --color-blush: #D9B5AD;
+  --color-sage: #B6B8AE;
+  --color-border: #D9D1C6;
+  --color-focus: #8C4550;
+  --color-success: #526C5B;
+  --color-warning: #8B672F;
+  --color-danger: #984E4E;
+  --color-overlay: rgba(38, 31, 29, 0.28);
+
+  --shadow-raised: 0 8px 24px rgba(65, 52, 43, 0.10),
+                   0 2px 6px rgba(65, 52, 43, 0.06);
+  --shadow-raised-highlight: inset 1px 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-inset: inset 2px 2px 6px rgba(65, 52, 43, 0.10),
+                  inset -1px -1px 3px rgba(255, 255, 255, 0.55);
+}
+
+:root[data-theme="moonlit-ink"] {
+  color-scheme: dark;
+
+  --color-background: #201E1E;
+  --color-surface: #292626;
+  --color-surface-raised: #332E2F;
+  --color-surface-sunken: #171516;
+  --color-text-primary: #E9E1D9;
+  --color-text-secondary: #ADA39F;
+  --color-text-muted: #837A78;
+  --color-accent: #B77D83;
+  --color-accent-soft: #A66A70;
+  --color-accent-deep: #75444D;
+  --color-blush: #D9A2A5;
+  --color-sage: #89938A;
+  --color-border: #403A3A;
+  --color-focus: #D9A2A5;
+  --color-success: #91A895;
+  --color-warning: #C6A16B;
+  --color-danger: #D08A86;
+  --color-overlay: rgba(8, 7, 8, 0.62);
+
+  --shadow-raised: 0 10px 26px rgba(0, 0, 0, 0.28),
+                   0 2px 6px rgba(0, 0, 0, 0.18);
+  --shadow-raised-highlight: inset 1px 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-inset: inset 2px 2px 6px rgba(0, 0, 0, 0.28),
+                  inset -1px -1px 3px rgba(255, 255, 255, 0.025);
+}
+
+/* Shared scale */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-panel: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --font-family-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+}
+
+/* Baseline application surface; apps may map these variables into native tokens. */
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-ui);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
